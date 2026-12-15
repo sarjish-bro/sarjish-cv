@@ -1,3 +1,3 @@
-# Sarjish — Portfolio
+# sarjish.cv
 
-Personal portfolio website for Shafeat Mohammad Sarjish, live at https://sarjish.cv
+Victory Day page for 16 December 2026. Portfolio returns 17 December.
