@@ -1297,7 +1297,7 @@
              ANTHEM_MAX_VOLUME over the first 2 seconds */
           updateAnthemVolume();
           var p = anthemAudio.play();
-          if (p && p.catch) p.catch(function () { anthemUI(false); });
+          if (p && p.catch) p.catch(function () { anthemStarted = false; anthemUI(false); });
         }
         anthemBtn.addEventListener("click", function () {
           if (anthemAudio.paused) {
@@ -1330,7 +1330,6 @@
         document.addEventListener("pointerdown", function (e) {
           if (anthemStarted || anthemUserPaused) return;
           if (e.target.closest && e.target.closest("#anthemBtn")) return;
-          anthemStarted = true;
           playAnthem();
         }, { passive: true });
 
@@ -1431,5 +1430,5 @@
         }
       })();
     </script>
-  <script>document.querySelectorAll("[data-bijoy-asset]").forEach(function(el){var v=window.__BIJOY[el.getAttribute("data-bijoy-asset")];if(v)el.src=v;});</script></body>
+  <script>document.querySelectorAll("[data-bijoy-asset]").forEach(function(el){var v=window.__BIJOY[el.getAttribute("data-bijoy-asset")];if(!v)return;if(el.tagName==="AUDIO"){try{var b=atob(v.split(",")[1]);var u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);el.src=URL.createObjectURL(new Blob([u],{type:"audio/mpeg"}));}catch(e){el.src=v;}el.load();}else{el.src=v;}});</script></body>
 </html>
